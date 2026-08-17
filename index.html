@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Render Work Flow — Step by Step Study Material</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Fixed side progress rail -->
+<nav class="pipeline-rail" aria-label="Deploy pipeline progress">
+  <div class="rail-track">
+    <div class="rail-fill" id="railFill"></div>
+  </div>
+  <ol class="rail-dots" id="railDots"></ol>
+</nav>
+
+<!-- Terminal-style top bar -->
+<div class="termbar">
+  <div class="termbar-dots">
+    <span class="dot red"></span>
+    <span class="dot yellow"></span>
+    <span class="dot green"></span>
+  </div>
+  <span class="termbar-path">~/render-workflow &nbsp;›&nbsp; study-guide.md</span>
+  <span class="termbar-status" id="termStatus">● building</span>
+</div>
+
+<header class="hero">
+  <p class="eyebrow">DEPLOY PLATFORM · STUDY MATERIAL</p>
+  <h1 class="hero-title">Render Work Flow</h1>
+  <p class="hero-sub">
+    A step-by-step guide to shipping your app on <strong>Render</strong> — from
+    connecting a repo to going live with a custom domain, auto-deploys and SSL.
+  </p>
+
+  <div class="hero-meta">
+    <div class="meta-chip"><span class="meta-key">Steps</span><span class="meta-val">08</span></div>
+    <div class="meta-chip"><span class="meta-key">Level</span><span class="meta-val">Beginner → Intermediate</span></div>
+    <div class="meta-chip"><span class="meta-key">Time</span><span class="meta-val">~20 min read</span></div>
+  </div>
+
+  <a class="scroll-cue" href="#pipeline" aria-label="Scroll to the pipeline">
+    <span>scroll the pipeline</span>
+    <svg width="14" height="20" viewBox="0 0 14 20" fill="none"><path d="M7 1v17M1 12l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</header>
+
+<main id="pipeline" class="pipeline">
+
+  <div class="pipeline-line" aria-hidden="true"></div>
+
+  <!-- STEP 1 -->
+  <section class="step" data-step="1" id="step-1">
+    <div class="step-node">01</div>
+    <div class="step-card">
+      <button class="step-head" aria-expanded="false">
+        <div>
+          <p class="step-tag">Account</p>
+          <h2>Sign up &amp; connect your Git provider</h2>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="step-body">
+        <p>Create a free Render account at <span class="kbd">render.com</span> and authorize it against
+        GitHub or GitLab. Render needs read access to your repositories so it can pull your code,
+        watch for new commits, and trigger builds automatically.</p>
+        <ul class="checklist">
+          <li>Sign up with GitHub, GitLab, or email</li>
+          <li>Authorize the Render GitHub App on the org/repos you want to deploy</li>
+          <li>Verify your email so deploy notifications actually reach you</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-step="2" id="step-2">
+    <div class="step-node">02</div>
+    <div class="step-card">
+      <button class="step-head" aria-expanded="false">
+        <div>
+          <p class="step-tag">Service type</p>
+          <h2>Pick the right service for the job</h2>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="step-body">
+        <p>Render groups everything into a handful of service types. Picking the correct one
+        up front saves you a rebuild later.</p>
+        <div class="grid-cards">
+          <div class="mini-card"><h3>Web Service</h3><p>Node, Python, Ruby, Go, Docker apps that serve HTTP traffic.</p></div>
+          <div class="mini-card"><h3>Static Site</h3><p>React, Vue, plain HTML/CSS builds — served from a global CDN.</p></div>
+          <div class="mini-card"><h3>Background Worker</h3><p>Queues, cron-like jobs, no public URL needed.</p></div>
+          <div class="mini-card"><h3>Managed Database</h3><p>PostgreSQL / Redis with automatic backups.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-step="3" id="step-3">
+    <div class="step-node">03</div>
+    <div class="step-card">
+      <button class="step-head" aria-expanded="false">
+        <div>
+          <p class="step-tag">Source</p>
+          <h2>Point Render at your repository</h2>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="step-body">
+        <p>From the dashboard, click <span class="kbd">New +</span> → choose your service type →
+        select the repository and the branch you want Render to track (usually
+        <span class="kbd">main</span>).</p>
+        <ul class="checklist">
+          <li>Choose the exact branch to deploy from</li>
+          <li>Set the <span class="kbd">Root Directory</span> if your app lives inside a monorepo</li>
+          <li>Name the service — this name becomes part of your default <span class="kbd">.onrender.com</span> URL</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-step="4" id="step-4">
+    <div class="step-node">04</div>
+    <div class="step-card">
+      <button class="step-head" aria-expanded="false">
+        <div>
+          <p class="step-tag">Build</p>
+          <h2>Configure the build command</h2>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="step-body">
+        <p>Tell Render exactly how to turn your source code into something runnable.
+        This runs once per deploy, before the start command.</p>
+        <div class="code-block">
+          <div class="code-head"><span>build command</span><button class="copy-btn" data-copy="npm install && npm run build">Copy</button></div>
+          <pre>npm install &amp;&amp; npm run build</pre>
+        </div>
+        <p class="hint">Python example: <span class="kbd">pip install -r requirements.txt</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-step="5" id="step-5">
+    <div class="step-node">05</div>
+    <div class="step-card">
+      <button class="step-head" aria-expanded="false">
+        <div>
+          <p class="step-tag">Runtime</p>
+          <h2>Set the start command &amp; instance type</h2>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="step-body">
+        <p>The start command is what keeps your service alive. Pick an instance plan
+        based on expected traffic — you can resize later without downtime.</p>
+        <div class="code-block">
+          <div class="code-head"><span>start command</span><button class="copy-btn" data-copy="node server.js">Copy</button></div>
+          <pre>node server.js</pre>
+        </div>
+        <div class="tier-row">
+          <span class="tier free">Free</span>
+          <span class="tier starter">Starter</span>
+          <span class="tier standard">Standard</span>
+          <span class="tier pro">Pro</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" data-step="6" id="step-6">
+    <div class="step-node">06</div>
+    <div class="step-card">
+      <button class="step-head" aria-expanded="false">
+        <div>
+          <p class="step-tag">Configuration</p>
+          <h2>Add environment variables &amp; secrets</h2>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="step-body">
+        <p>Under <span class="kbd">Environment</span>, add key/value pairs for API keys,
+        database URLs, and feature flags. Link a Render-managed database and it
+        injects its internal connection string automatically.</p>
+        <div class="code-block">
+          <div class="code-head"><span>.env example</span><button class="copy-btn" data-copy="DATABASE_URL=postgres://...
+NODE_ENV=production
+API_KEY=your_secret_key">Copy</button></div>
+          <pre>DATABASE_URL=postgres://...
+NODE_ENV=production
+API_KEY=your_secret_key</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" data-step="7" id="step-7">
+    <div class="step-node">07</div>
+    <div class="step-card">
+      <button class="step-head" aria-expanded="false">
+        <div>
+          <p class="step-tag">Deploy</p>
+          <h2>Deploy &amp; watch the live logs</h2>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="step-body">
+        <p>Click <span class="kbd">Create Web Service</span>. Render provisions a container,
+        runs your build command, then your start command — streaming every line
+        of output to the Logs tab so you can catch failures immediately.</p>
+        <ul class="checklist">
+          <li>Watch the build log for dependency errors</li>
+          <li>Check the deploy log for the "Your service is live" line</li>
+          <li>Use the Shell tab to poke around the running instance if needed</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" data-step="8" id="step-8">
+    <div class="step-node">08</div>
+    <div class="step-card">
+      <button class="step-head" aria-expanded="false">
+        <div>
+          <p class="step-tag">Go live</p>
+          <h2>Custom domain, auto-deploy &amp; scaling</h2>
+        </div>
+        <span class="chev">▾</span>
+      </button>
+      <div class="step-body">
+        <p>Attach your own domain under <span class="kbd">Settings → Custom Domains</span> —
+        Render issues a free SSL certificate automatically. Turn on
+        <span class="kbd">Auto-Deploy</span> so every push to your tracked branch
+        ships a new version, and configure health checks or autoscaling for
+        production traffic.</p>
+        <ul class="checklist">
+          <li>Point a CNAME/A record at Render</li>
+          <li>Enable Auto-Deploy on push</li>
+          <li>Set a health check path so bad deploys auto-rollback</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>All rights received - created by Saibal Kumar Pradhan</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
